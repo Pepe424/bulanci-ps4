@@ -1,0 +1,26 @@
+#!/bin/bash
+# Inside the image: all automated tests except the long soak (scripts/soak).
+set -euo pipefail
+scripts/recompile
+mkdir -p build/tests
+python3 tests/vectors.py functions original/bulanci.exe generated build/tests/functions.bin
+python3 tests/vectors.py instructions original/bulanci.exe generated build/tests/instructions.bin build/tests/instructions.c
+CC=clang-18 cmake -S . -B build/release -G Ninja >/dev/null
+ninja -C build/release diff-functions diff-instructions test-compat bulanci-headless >build/tests/ninja.log || { grep error build/tests/ninja.log; exit 1; }
+r=0
+s=build/tests/save; rm -rf $s; mkdir -p $s
+build/release/test-compat original/bulanci.exe $s || r=1
+build/release/test-compat original/bulanci.exe $s again || r=1
+# Quit through the menu, then start again: the game must save its settings and survive reading them.
+rm -rf $s; mkdir -p $s
+printf '4500 move 97 241\n4600 click\n6000 move 310 528\n6100 click\n20000 kill\n' >build/tests/quit
+printf '6000 kill\n' >build/tests/start
+# Cancel in the level menu: the game throws, catches and rethrows.
+printf '4500 move 287 214\n4600 click\n4800 move 287 332\n4900 click\n5200 move 310 528\n5300 click\n6600 move 415 528\n6800 click\n9000 kill\n' >build/tests/cancel
+for k in quit start cancel; do
+  BUL_SCRIPT=build/tests/$k BUL_OUT=build/tests BUL_SAVE=$s timeout 60 build/release/bulanci-headless >build/tests/$k.log 2>&1 && [ -s $s/settings.txt ] &&
+    echo "$k: ok" || { echo "$k: FAILED"; tail -3 build/tests/$k.log; r=1; }
+done
+build/release/diff-instructions build/tests/instructions.bin original/bulanci.exe || r=1
+build/release/diff-functions build/tests/functions.bin original/bulanci.exe || r=1
+exit $r

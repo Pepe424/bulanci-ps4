@@ -1,0 +1,3 @@
+#!/bin/sh
+# Inside the image: one contact sheet of build/run/*.png
+cd build/run && rm -f sheet.png && montage $(ls *.png | sort) -tile "${1:-2}x" -geometry "${2:-800x600}+4+4" sheet.png

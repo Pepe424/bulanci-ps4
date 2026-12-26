@@ -1,0 +1,7 @@
+#!/bin/sh
+# Inside the image: translate original/bulanci.exe into generated/, touching only files that changed.
+set -e
+mkdir -p generated build
+python3 tools/recompiler/recomp.py original/bulanci.exe generated.new --config tools/recompiler/bulanci.json
+for f in generated.new/*; do cmp -s "$f" "generated/$(basename "$f")" || cp "$f" generated/; done
+rm -rf generated.new

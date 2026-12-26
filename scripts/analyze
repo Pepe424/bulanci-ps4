@@ -1,0 +1,8 @@
+#!/bin/bash
+# Inside the image: write the binary analysis into analysis/ (local only: derived from the game).
+set -euo pipefail
+scripts/recompile
+sha256sum original/bulanci.exe >analysis/pe.txt
+python3 tools/peinfo.py original/bulanci.exe >>analysis/pe.txt
+cp generated/report.json analysis/code.json
+wc -l analysis/pe.txt analysis/code.json

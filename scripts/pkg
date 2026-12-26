@@ -1,0 +1,40 @@
+#!/bin/bash
+# Inside the image: build the PS4 package from generated/ and your own original/bulanci.exe.
+# usage: pkg [VERSION]. The PS4 shows MAJOR.FEAT of it, log.txt all of it.
+set -euo pipefail
+version=${1:-1.0.0}; IFS=. read -r major feat _ <<<"$version"; app_ver=$(printf %02d.%02d "$major" "$feat")
+[ -f original/bulanci.exe ] || { echo "run scripts/get-game first"; exit 1; }
+[ -d generated ] || scripts/recompile
+scripts/ps4-toolchain
+title=BULA00001; content=UP0000-${title}_00-BULANCIPS4PORT01
+oo=$PWD/.deps/oo; bin=$PWD/.deps/bin; b=build/ps4; mkdir -p $b/obj
+cflags="-target x86_64-pc-freebsd12-elf -O2 -mllvm -fixup-byte-word-insts=0 -fPIC -ffunction-sections -fdata-sections -fno-strict-aliasing -isystem $oo/include -D_GNU_SOURCE"
+{
+  echo "rule cc"; echo "  description = \$out"; echo "  command = clang-18 $cflags \$extra -MD -MF \$out.d -c \$in -o \$out"; echo "  depfile = \$out.d"; echo "  deps = gcc"
+  objs=
+  for f in generated/*.c runtime/*.c compatibility/*/*.c platform/ps4/*.c; do
+    o=$b/obj/$(echo "$f" | tr / _).o; objs="$objs $o"
+    echo "build $o: cc $f"
+    case $f in generated/*) echo "  extra = -w -Iruntime -Igenerated -fwrapv -ffp-contract=off";;
+      platform/*) echo "  extra = -Wall -Wextra -march=btver2 -DVERSION='\"$version\"'";;
+      *) echo "  extra = -Wall -Wextra -march=btver2";; esac
+  done
+  echo "rule ld"; echo "  description = \$out"
+  echo "  command = ld.lld-18 -pie -T $oo/link.x --eh-frame-hdr --gc-sections -e _start -L$oo/lib -o \$out $oo/lib/crt1.o \$in -lc -lkernel -lclang_rt.builtins-x86_64 -lSceVideoOut -lSceAudioOut -lScePad -lSceUserService -lSceSystemService -lSceSysmodule"
+  echo "build $b/eboot.elf: ld$objs"
+} > $b/build.ninja
+ninja -f $b/build.ninja
+OO_PS4_TOOLCHAIN=$oo $bin/create-fself -in $b/eboot.elf -out $b/eboot.oelf -eboot $b/eboot.bin -paid 0x3800000000000011
+app=$b/app; rm -rf $app; mkdir -p $app/sce_sys $app/sce_module
+cp $b/eboot.bin original/bulanci.exe $app/
+cp $oo/samples/graphics/sce_module/*.prx $app/sce_module/
+[ ! -f original/maps/maps.json ] || python3 tools/link_maps.py original/maps $app scripts/skip-maps.txt
+cp -r $oo/samples/graphics/sce_sys/about $app/sce_sys/
+python3 tools/make_sfo.py $app/sce_sys/param.sfo TITLE=Bulánci TITLE_ID=$title CONTENT_ID=$content APP_VER=$app_ver VERSION=$app_ver
+[ -f $b/icon0.png ] || scripts/icon $b/icon0.png
+cp $b/icon0.png $app/sce_sys/
+(cd $app && $bin/create-gp4 -out app.gp4 -content-id $content -path .)
+rm -f build/*.pkg
+DOTNET_ROLL_FORWARD=LatestMajor dotnet $oo/bin/windows/PkgTool.Core.dll pkg_build $app/app.gp4 build
+DOTNET_ROLL_FORWARD=LatestMajor dotnet $oo/bin/windows/PkgTool.Core.dll pkg_validate build/$content.pkg | grep -v "\[OK\]\|^$" || true
+ls -l build/$content.pkg

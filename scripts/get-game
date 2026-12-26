@@ -1,0 +1,11 @@
+#!/bin/sh
+# Fetch the official free download of Bulánci 1.80 (bulanci.cz, kept by the Internet Archive) into original/.
+set -eu
+sum=2992cca12ec9ff452894045729ebf776a335e1dfcd9281260be6d8d9f6648e39
+f=original/bulanci.exe
+check() { [ "$(openssl dgst -sha256 -r "$1" | cut -c1-64)" = $sum ]; }
+[ -f $f ] && check $f && exit 0
+mkdir -p original
+curl -fsSL --retry 5 --retry-all-errors --max-time 600 -o $f.part https://web.archive.org/web/20161024044747id_/http://bulanci.cz/download/bulanci.exe
+check $f.part || { echo "downloaded bulanci.exe has the wrong checksum"; exit 1; }
+mv $f.part $f

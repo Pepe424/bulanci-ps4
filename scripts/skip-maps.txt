@@ -1,0 +1,2 @@
+# Maps left out of the package: id, reason
+25c09f3d damaged file: ends too early (a good copy of "2 pevnosti" is included)

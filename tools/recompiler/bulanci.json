@@ -1,0 +1,11 @@
+{
+ "hooks": {
+  "40ca68": "hook_local_list",
+  "40cad4": "hook_local_label",
+  "40cb20": "hook_local_radio",
+  "40a95e": "hook_local_rule",
+  "4136a7": "hook_rows_read",
+  "413d4f": "hook_rows_write",
+  "4057c7": "hook_list_draw"
+ }
+}

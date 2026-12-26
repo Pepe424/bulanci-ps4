@@ -1,0 +1,10 @@
+#!/bin/sh
+# Inside the image: rebuild with checks and run a headless script. usage: check-run SCRIPT SECONDS
+set -e
+scripts/recompile >build/recomp.log
+[ -d build/check ] || CC=clang-18 cmake -S . -B build/check -G Ninja -DRT_CHECKS=ON >/dev/null
+ninja -C build/check >build/ninja.log 2>&1 || { grep -E "error|undefined" build/ninja.log; exit 1; }
+grep "warning:" build/ninja.log || true
+rm -f build/run/*.png build/run/*.ppm
+BUL_SCRIPT=$1 BUL_OUT=build/run timeout "$2" build/check/bulanci-headless 2>&1
+for i in build/run/*.ppm; do [ -e "$i" ] && convert "$i" "${i%.ppm}.png" && rm "$i"; done

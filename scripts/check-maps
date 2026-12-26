@@ -1,0 +1,28 @@
+#!/bin/bash
+# Inside the image: start a two-player match on every map in original/maps, one game per map, and
+# play 12 s with random input. Lists maps that crash or do not start. usage: check-maps [JOBS] [ID...]
+set -u
+jobs=${1:-8}; shift || true
+out=${OUT:-build/maps}; export OUT=$out; mkdir -p $out
+one() {
+  id=$1; d=$OUT/$id; mkdir -p $d/data $d/save
+  ln -sf $PWD/original/bulanci.exe $d/data/; ln -sf $PWD/original/maps/$id.eap $d/data/
+  python3 - $id >$d/script <<'P'
+import random, sys
+random.seed(sys.argv[1])
+print("4500 move 287 214\n4600 click\n4800 move 287 332\n4900 click\n5200 move 310 528\n5300 click\n6600 move 300 421\n6700 click\n6900 shot menu\n7000 move 310 528\n7200 click")
+for t in range(13000, 25000, 250):
+    for p in (0, 1): print(f"{t + p} pad {p} {random.choice([1, 2, 4, 8]) | random.choice([0, 16, 64]):x} 0 0")
+print("19000 shot play\n25500 kill")
+P
+  BUL_DATA=$d/data BUL_SAVE=$d/save BUL_SCRIPT=$d/script BUL_OUT=$d timeout 60 ${BIN:-build/release/bulanci-headless} >$d/log 2>&1; rc=$?
+  for i in $d/*.ppm; do [ -e "$i" ] && convert "$i" -resize 400x300 "${i%.ppm}.jpg" && : >"$i"; done
+  n=$(grep -o 'shot play ([0-9]*' $d/log | grep -o '[0-9]*$'); e=$(grep -o 'presents [0-9]* in' $d/log | grep -o '[0-9]*')
+  if [ $rc != 0 ]; then echo "$id CRASH exit $rc: $(grep -m1 -E 'signal|trap|not |exhaust' $d/log)"
+  elif [ $((${e:-0} - ${n:-0})) -lt 100 ]; then echo "$id STUCK $((${e:-0} - ${n:-0})) frames: $(grep throw $d/log | tail -1)"
+  else echo "$id ok $((e - n))"; fi
+}
+export -f one
+if [ $# = 0 ]; then set -- $(ls original/maps | sed -n 's/\.eap$//p'); fi
+printf '%s\n' "$@" | xargs -P "$jobs" -I{} bash -c 'one {}' >$out/result.txt
+grep -v " ok " $out/result.txt | sort; echo "$(grep -c " ok " $out/result.txt) of $# maps play"

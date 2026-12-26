@@ -1,0 +1,9 @@
+# The game, and everything derived from it, stays local.
+/original/
+/generated/
+/analysis/
+/build/
+/save/
+/.deps/
+.ninja_*
+__pycache__/

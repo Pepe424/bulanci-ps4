@@ -1,0 +1,35 @@
+#!/bin/bash
+# Inside the image: play whole matches with random input from four controllers, one run per level,
+# plus training for one player. Fails on a trap, crash or a run that stops drawing. usage: soak [SECONDS]
+set -u
+t=${1:-205}; out=build/soak; rm -rf $out; mkdir -p $out
+gen() { # level locals seed
+python3 - "$@" "$t" <<'P'
+import random, sys
+lvl, players, seed, t = map(int, sys.argv[1:5])
+random.seed(seed)
+y = {1: 197, 2: 214, 3: 231, 4: 248}[players]
+s = [f"4500 move 287 {y}", "4600 click"]
+if players > 1: s += [f"4800 move 287 {315 + 17 * (players - 1)}", "4900 click"]
+s += ["5200 move 310 528", "5300 click", f"6600 move 300 {331 + 15 * lvl}", "6700 click", "6900 move 310 528", "7200 click"]
+at = 12000
+while at < t * 1000:
+    for p in range(players):
+        s.append(f"{at + p} pad {p} {random.choice([1, 2, 4, 8]) | random.choice([0, 16, 16, 64]):x} 0 0")
+    at += random.randint(80, 500)
+s += [f"{k * 1000} shot s{k:03}" for k in range(20, t, 30)] + [f"{t * 1000 - 500} shot s{t:03}", f"{t * 1000} kill"]
+print("\n".join(s))
+P
+}
+for n in 0 1 2 3 4 5 6; do
+  d=$out/$n; mkdir -p $d/save
+  if [ $n = 6 ]; then gen 0 1 6 >$d/script; else gen $n 4 $n >$d/script; fi
+  (BUL_SCRIPT=$d/script BUL_OUT=$d BUL_SAVE=$d/save timeout $((t + 60)) build/check/bulanci-headless >$d/log 2>&1; echo $? >$d/rc) &
+done
+wait
+bad=0
+for n in 0 1 2 3 4 5 6; do
+  d=$out/$n; for i in $d/*.ppm; do convert "$i" "${i%.ppm}.png" && rm "$i"; done
+  echo "run $n: exit $(cat $d/rc), $(tail -1 $d/log)"; [ "$(cat $d/rc)" = 0 ] || { bad=1; tail -5 $d/log; }
+done
+exit $bad

@@ -1,0 +1,4 @@
+#!/bin/sh
+# Run a command in the development image with the repository mounted at /work.
+root=$(cd "$(dirname "$0")/.." && pwd)
+exec docker run --rm -i --platform linux/amd64 --security-opt seccomp=unconfined -v "$root:/work" -w /work bulanci-recomp:dev "$@"

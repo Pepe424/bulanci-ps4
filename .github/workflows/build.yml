@@ -1,0 +1,61 @@
+# Tests every push. On main it also builds the packages and publishes them as a release, when a
+# commit since the last release is a "feat:", a "fix:" or a breaking change (scripts/next-version).
+name: build
+on:
+  push: {branches: [main]}
+  pull_request:
+  workflow_dispatch:
+concurrency: {group: "build-${{ github.ref }}"}
+permissions: {contents: read}
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    permissions: {contents: write}
+    steps:
+      - uses: actions/checkout@v7
+        with: {fetch-depth: 0}
+      - id: version
+        run: |
+          scripts/next-version test
+          [ "$GITHUB_REF" != refs/heads/main ] || echo "next=$(scripts/next-version)" | tee -a "$GITHUB_OUTPUT"
+      - uses: actions/cache@v6
+        with: {path: original/bulanci.exe, key: game-1.80}
+      - run: scripts/get-game
+      - run: docker build -t bulanci-recomp:dev .
+      - run: scripts/dev scripts/recompile
+      - run: scripts/dev scripts/test
+      - name: Package without fan maps
+        if: steps.version.outputs.next
+        env: {V: "${{ steps.version.outputs.next }}"}
+        run: |
+          scripts/dev scripts/pkg "$V"
+          mkdir dist && cp build/UP0000-*.pkg "dist/bulanci-$V.pkg"
+      - if: steps.version.outputs.next
+        uses: actions/cache@v6
+        with: {path: original/maps, key: maps-1}
+      - name: Package with all fan maps
+        if: steps.version.outputs.next
+        env: {V: "${{ steps.version.outputs.next }}"}
+        run: |
+          sudo rm -rf /usr/local/lib/android /usr/share/dotnet # room for the 2.5 GB package
+          [ -f original/maps/maps.json ] || python3 -I tools/get_maps.py original/maps
+          scripts/dev scripts/pkg "$V"
+          cd dist
+          cp ../build/UP0000-*.pkg "bulanci-all-maps-$V.pkg"
+          sha256sum *.pkg > SHA256SUMS
+          split -b 1900M "bulanci-all-maps-$V.pkg" "bulanci-all-maps-$V.pkg.part-" # a release file may have 2 GiB
+          rm "bulanci-all-maps-$V.pkg"; ls -l; cat SHA256SUMS
+      - name: Release
+        if: steps.version.outputs.next
+        env: {V: "${{ steps.version.outputs.next }}", GH_TOKEN: "${{ github.token }}"}
+        run: |
+          cat > notes.md <<N
+          \`bulanci-$V.pkg\` is the game alone. The version with all fan maps is in two parts; join them first:
+
+              cat bulanci-all-maps-$V.pkg.part-* > bulanci-all-maps-$V.pkg
+
+          On Windows: \`copy /b bulanci-all-maps-$V.pkg.part-aa+bulanci-all-maps-$V.pkg.part-ab bulanci-all-maps-$V.pkg\`
+
+          N
+          gh release create "v$V" dist/* --target "$GITHUB_SHA" --title "$V" --notes-file notes.md --generate-notes
