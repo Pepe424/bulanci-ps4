@@ -1,9 +1,11 @@
 #!/bin/sh
 # Inside the image: the package icon is cut from the game's own title picture. usage: icon OUT.png
 set -e
+CC=clang-18 cmake -S . -B build/release -G Ninja >/dev/null
+ninja -C build/release bulanci-headless >/dev/null
 t=$(mktemp -d)
 echo "1500 shot t
 1600 kill" > "$t/s"
-BUL_SCRIPT=$t/s BUL_OUT=$t BUL_SAVE=$t build/check/bulanci-headless 2>/dev/null
+BUL_SCRIPT=$t/s BUL_OUT=$t BUL_SAVE=$t build/release/bulanci-headless
 convert "$t/t.ppm" -crop 512x512+170+60 +repage "PNG24:$1"
 rm -r "$t"

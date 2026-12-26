@@ -1,2 +1,48 @@
-# Maps left out of the package: id, reason
-25c09f3d damaged file: ends too early (a good copy of "2 pevnosti" is included)
+# Maps left out of the package: id, reason. The package must stay below 2 GiB, the limit for a
+# release file. To swap a map in, remove its line here and add another of the same size.
+25c09f3d 2-pevnosti: damaged file, ends too early; 728811be is the good copy
+9308c416 barvy: near-copy of another map
+22d1656f boom-mine: near-copy of another map
+8002702a dedust-2-d: near-copy of another map
+84e771f8 teleport-map-hard: near-copy of another map
+b4ae7694 halloween-2-bez-nepratel: near-copy of another map
+c81a0b47 parking-hard: near-copy of another map
+dcd033cc parking-easy: near-copy of another map
+3c41df23 fire-arena-easy: near-copy of another map
+7ef64a80 pergnerova-erotika: nude photo
+1c44b67e fluster-map: almost empty
+59760ce8 mapa-osudu: almost empty
+3c3bf55d black: almost empty
+a95902d9 genjana-utoci: almost empty
+243d5003 kolo-s-upiry-a-jednim-s-brokovni: almost empty
+7aea54b8 new-laboratorium: large file, mostly plain colour
+3c7ff5db walls-bunkre: large file, mostly plain colour
+a3aee4ba bermudsky-ctverec: large file, mostly plain colour
+a6d8ac40 zombie-utoci: large file, mostly plain colour
+4c8dd253 nightmare: large file, mostly plain colour
+d55d5ec5 nature: large file, mostly plain colour
+7f120c85 bulanci-plas: large file, mostly plain colour
+a06dd323 army: large file, mostly plain colour
+61190931 prekazky: large file, mostly plain colour
+db61c59a kuku-level: large file, mostly plain colour
+c65d9be5 tenis: large file, mostly plain colour
+9a6d979e laboratorium: large file, mostly plain colour
+d007a4ce zabijena: large file, mostly plain colour
+bbc5bf2e hrady-2: large file, mostly plain colour
+9f7dba70 obdelniky: large file, mostly plain colour
+bb8e8b83 counter-strike: large file, a screenshot or photo
+228c0b5b metin2: large file, a screenshot or photo
+73f8ea28 o-greater: large file, a screenshot or photo
+7a46c401 hradcanybedroom: large file, a screenshot or photo
+97f2744c minova-zahradka: large file, simple
+fdf30395 na-hravou-noc: large file, simple
+c39da423 gothic: large file, simple
+44bd449f kdyz-vam-neni-pomoci: large file, simple
+064bb9d9 bomba: large file, simple
+505cedb2 meelinux-cup: large file, simple
+bac0cdaa mam-te-hajzle: large file, simple
+f22765f6 biohazard: large file, simple
+4ec183ae inside: large file, simple
+b2866d74 bulanci-sachovnice: large file, simple
+f8a2ed6a windows-hard: near-copy of another map
+260697be dedust-2-c: near-copy of another map

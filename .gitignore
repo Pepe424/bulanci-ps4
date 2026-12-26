@@ -1,5 +1,6 @@
-# The game, and everything derived from it, stays local.
-/original/
+# The maps are in the release maps-1.
+/original/*
+!/original/bulanci.exe
 /generated/
 /analysis/
 /build/

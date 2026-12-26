@@ -9,7 +9,7 @@ State on 2026-12-26.
 - Compatibility tests: 67 checks pass.
 - Linux: all six levels with four random controllers, and training, 205 s each, no crash. Menus,
   pause, leaving a match, quitting, restarting with saved settings.
-- Fan maps, on Linux: a two-player match starts and runs for about 12 s on 759 of 760. 756 passed
+- Fan maps, on Linux (714 are packaged, see `scripts/skip-maps.txt`): a two-player match starts and runs for about 12 s on 759 of 760. 756 passed
   before the sound limit was raised, the other 3 after it. All 760 load in the level list together.
   The last one, 25c09f3d, is a damaged file and is left out.
 - PS4 (base model, 1920x1080), from the console log of the package before the fan maps: 13 minutes of use

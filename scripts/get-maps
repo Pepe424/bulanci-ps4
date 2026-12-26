@@ -1,0 +1,15 @@
+#!/bin/bash
+# Unpack the fan maps from this repository's release maps-1 into original/maps. Needs gh, logged in.
+set -euo pipefail
+[ ! -f original/maps/maps.json ] || exit 0
+mkdir -p original/maps
+gh release download maps-1 --pattern 'maps.tar.part-*' --dir original --clobber
+cat original/maps.tar.part-* | tar -xf - -C original/maps
+rm original/maps.tar.part-*
+python3 - <<'P'
+import hashlib, json
+maps = json.load(open("original/maps/maps.json"))
+bad = [m["id"] for m in maps if hashlib.sha256(open(f"original/maps/{m['id']}.eap", "rb").read()).hexdigest() != m["sha256"]]
+print(len(maps), "maps, wrong checksum:", bad)
+raise SystemExit(bool(bad))
+P

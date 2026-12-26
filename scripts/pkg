@@ -3,7 +3,7 @@
 # usage: pkg [VERSION]. The PS4 shows MAJOR.FEAT of it, log.txt all of it.
 set -euo pipefail
 version=${1:-1.0.0}; IFS=. read -r major feat _ <<<"$version"; app_ver=$(printf %02d.%02d "$major" "$feat")
-[ -f original/bulanci.exe ] || { echo "run scripts/get-game first"; exit 1; }
+[ -f original/bulanci.exe ] || { echo "original/bulanci.exe is missing"; exit 1; }
 [ -d generated ] || scripts/recompile
 scripts/ps4-toolchain
 title=BULA00001; content=UP0000-${title}_00-BULANCIPS4PORT01
