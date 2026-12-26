@@ -46,3 +46,81 @@ f22765f6 biohazard: large file, simple
 b2866d74 bulanci-sachovnice: large file, simple
 f8a2ed6a windows-hard: near-copy of another map
 260697be dedust-2-c: near-copy of another map
+f7c6b7ca bs3-budovy-s-p: near-copy of d3cf02b5
+525cf0db sven-garten-zombies: near-copy of 8adc6258
+9bcd3a73 rps-zombies: near-copy of 02c06971
+d6b94eda worms3-sebevrazedna-verze: near-copy of 4ca52917
+c4affc25 the-swimming-pool: near-copy of 83785a64
+39eb8450 sven-xmas-zombies: near-copy of 279c5d65
+12264597 bezpecna-zona: near-copy of 1799e4fe
+5ee7755b kamenna-cesta-vycvik: near-copy of 46f93af6
+114e9834 bulanci-valky-mene-protivniku: near-copy of 4a0ea38b
+07342adb hlina-a-trava-vycvik: near-copy of 4396df55
+bb7ff5a0 hranomanie: near-copy of 306f0dab
+27e20f8b my-bulanci-2: near-copy of 5231b883
+6dc9a76a booom: near-copy of 4341d2ff
+7783ea56 minova-obloha: near-copy of 08fcf65a
+912fca5c white: almost empty
+4dcf2bce tpport-nepritel: almost empty
+bfcbe70d tpport: almost empty
+2b5cd2f2 bludiste: almost empty
+2c0212fa bludiste-xxl-4: almost empty
+4e252a71 rezygameeu-hovadina: almost empty
+425c73b5 nepremozitelna-petra-von-cube: almost empty
+3cd82711 rezygameeu-bunker-2: almost empty
+5a9b24b9 luxus: almost empty
+2e562a62 bulankov: almost empty
+4c54d79b rezygameeu-bunker-3: almost empty
+6e393f3f rezygameeu-bunker: almost empty
+82ffae30 kotrmelec: almost empty
+3e0414c8 level-111: almost empty
+b1874df9 rezygameeu-zakop: almost empty
+97b33e6c drevo: almost empty
+ce40686a nebe: almost empty
+be6124e7 nekonecno-teleportu: almost empty
+9d70fe5d killni-zleho-bulanka: scribble or a few plain shapes
+2e5e6687 kill-the-pink: scribble or a few plain shapes
+46c09294 drsne-kolo-pro-tri: scribble or a few plain shapes
+09a70752 vycvik: scribble or a few plain shapes
+7665ea65 arena: scribble or a few plain shapes
+a9fd6743 facebook-map: scribble or a few plain shapes
+3a15db30 smajlik: scribble or a few plain shapes
+eb5b1bca na-dobrou-smrt: scribble or a few plain shapes
+45b8d929 ctyrkolo: scribble or a few plain shapes
+0b9e99f6 vezeni: scribble or a few plain shapes
+b87fe0c8 nemecka-vlajka: scribble or a few plain shapes
+dfaa3e64 upir-6: scribble or a few plain shapes
+7f337568 aaaaaaaa: scribble or a few plain shapes
+bfce3f5b t-c: scribble or a few plain shapes
+6ff761bd level-xxl: scribble or a few plain shapes
+cee19066 area-51: scribble or a few plain shapes
+1493031c 9-izieb: scribble or a few plain shapes
+ff460b52 subrtova-na-trune: scribble or a few plain shapes
+46be25d5 sakra: scribble or a few plain shapes
+2c461591 black-and-grey: scribble or a few plain shapes
+15c74c05 pout: scribble or a few plain shapes
+7cd48fd8 teleptor-map: scribble or a few plain shapes
+c1339e48 hrbitov: scribble or a few plain shapes
+f48c14c9 tornado: scribble or a few plain shapes
+5fbe48ae armi-2: scribble or a few plain shapes
+a5be2834 otazniky: scribble or a few plain shapes
+b139f082 ha-ha-bu: scribble or a few plain shapes
+d10ef9f4 fuck-level: scribble or a few plain shapes
+882194e9 bulanek-bulankovi-bulankum: scribble or a few plain shapes
+2bc28f1c ty-to-nevis: scribble or a few plain shapes
+1eb2de5f malovani: scribble or a few plain shapes
+ed3093ec windows-boss: plain screenshot or photo
+e607f7b3 modra-dira-fb: plain screenshot or photo
+337ede59 bulanci-utoci-na-plochu: plain screenshot or photo
+7032695f windows-xp: plain screenshot or photo
+51185933 moj-pc: plain screenshot or photo
+21119e06 windows: plain screenshot or photo
+e2570c98 sprcha: plain screenshot or photo
+1592729d v-pokoji: plain screenshot or photo
+9731a06a koberec: plain screenshot or photo
+a6b26a20 pimp: nude or erotic pictures
+23a8291f eroticka-mapa: nude or erotic pictures
+a452b0a2 mapka: nude or erotic pictures
+1c88d6b3 sexmapa: nude or erotic pictures
+34ebb8e3 tri-roky-zpatky: a private person's photo or address
+7910454e luk-h: a private person's photo or address

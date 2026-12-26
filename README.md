@@ -6,7 +6,7 @@ CPU emulator runs on the console. For consoles that run homebrew (GoldHEN).
 
 `original/bulanci.exe` is the official free download of version 1.80 (22,445,318 bytes, SHA-256
 `2992cca12ec9ff452894045729ebf776a335e1dfcd9281260be6d8d9f6648e39`), kept here with
-the fan maps so that the build needs no other site. Keep this repository private.
+the fan maps so that the build needs no other site.
 
 ## Build
 
@@ -24,7 +24,7 @@ Needs Docker. `scripts/dev` runs a command inside the image.
 Optional. `scripts/get-maps` downloads 760 maps (2.3 GB) from this repository's release `maps-1`. They
 come from [Herní archiv](https://herniarchiv.cz/projects/bulanci/maps/); `tools/get_maps.py` collected
 them and checked their SHA-256. `scripts/pkg`
-then includes 714 of them. `scripts/skip-maps.txt` lists the 46 left out, with reasons: a release file
+then includes 636 of them. `scripts/skip-maps.txt` lists the 124 left out, with reasons: a release file
 must be smaller than 2 GiB.
 `scripts/dev scripts/check-maps [JOBS] [ID...]` starts a match on every map, about 35 minutes with
 10 jobs. Do not edit the script while it runs.
